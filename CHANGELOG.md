@@ -8,7 +8,7 @@ First public release.
 - `templates/DISCIPLINE.md` — 72-line working discipline file, budget 145.
 - Four executable checks: `init.sh`, `lint-discipline.sh`, `check-promotion.sh`, `check-staleness.sh`, plus `trace-ledger.sh` for race-free ID allocation.
 - `docs/03-failure-atlas.md` — eleven real cases, each with mechanism and cost.
-- `docs/06-entropy-and-gc.md` — adapted from the harness-engineering concept series; includes the `lastReviewed`-is-decoration argument.
+- `docs/06-entropy-and-gc.md` — applies the entropy/GC idea from the harness-engineering literature (OpenAI essay 2026, MIT-licensed concept series at `deusyu/harness-engineering`) to a layered library; adds the `lastReviewed`-is-decoration argument. See `ATTRIBUTION.md`.
 
 ### Verified
 

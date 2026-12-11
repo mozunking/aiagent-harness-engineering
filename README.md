@@ -4,7 +4,9 @@
 
 Most "agent memory" projects answer *where do I store things*. This one answers *what is allowed to move where, and what evidence is required at each step.*
 
-> **Part of the harness-engineering family.** `Agent = Model + Harness`. This repository covers one slice of the harness: the memory-and-governance layer. It complements — and does not replace — the broader reading in [`walkinglabs/learn-harness-engineering`](https://github.com/walkinglabs/learn-harness-engineering) and [`deusyu/harness-engineering`](https://github.com/deusyu/harness-engineering).
+> **Part of the harness-engineering family.** `Agent = Model + Harness`. This repository covers one slice of the harness: the memory-and-governance layer. It complements — and does not replace — the broader reading in [`walkinglabs/learn-harness-engineering`](https://github.com/walkinglabs/learn-harness-engineering) and [`deusyu/harness-engineering`](https://github.com/deusyu/harness-engineering). Start with those; they are broader and better sourced than this.
+>
+> **What came from where:** see [`ATTRIBUTION.md`](ATTRIBUTION.md). It lists every borrowed concept with its source and license, and states plainly which five things are original. Read it before deciding this is worth your time.
 
 ---
 

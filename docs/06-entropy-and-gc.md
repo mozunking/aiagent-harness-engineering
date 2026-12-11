@@ -1,6 +1,8 @@
 # 06 · Entropy and garbage collection
 
-*This chapter is a direct adaptation of a principle published in the OpenAI harness-engineering essay (February 2026) and extended by the `deusyu/harness-engineering` concept series. It is included here because a layered library without collection is a library that dies — and because the failure mode is not visible while it is happening.*
+*This chapter owes its central idea to the emerging harness-engineering literature. The problem statement — that agents reproduce existing patterns, including bad ones — and the "encode taste, then automate the sweep" framing are attributed to the OpenAI harness-engineering essay (February 2026, Ryan Lopopolo) and to the independently published concept series at [`deusyu/harness-engineering`](https://github.com/deusyu/harness-engineering) (**MIT licensed** — concept 3 covers mechanical enforcement, concept 6 covers entropy and garbage collection; MIT permits reuse with attribution, which this paragraph provides).*
+
+*What is original here is narrow and should be read as such: the application of that idea to a **layered personal library** rather than a codebase, and two specific mechanisms — the `lastReviewed`-is-decoration argument and the naming of a staleness check with teeth (`scripts/check-staleness.sh`). Where this chapter restates a borrowed idea, it says so in the text; where a paragraph has no citation, it is describing work done in this repository. If you are looking for the source material, read `deusyu/harness-engineering` first — it is broader and better sourced than this chapter.*
 
 ## The problem: agents reproduce existing patterns, including bad ones
 
