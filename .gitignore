@@ -1,0 +1,12 @@
+.DS_Store
+*.log
+*.bak
+*.bak-*
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.prepublish/
+node_modules/
+__pycache__/
