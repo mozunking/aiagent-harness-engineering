@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-17
+
+Documentation and repository-maintenance release; scripts are unchanged.
+
+- README rebuilt for scanning: badges, two SVG diagrams (five-layer architecture, promotion flow), quickstart, script table, docs map.
+- `README.zh-CN.md` — Chinese translation with the same structure.
+- Repository essentials: issue templates (failure case / bug report), pull request template, `SECURITY.md`, `CODE_OF_CONDUCT.md`.
+- CI (`.github/workflows/ci.yml`) runs `tests/smoke.sh`, which asserts every script passes on a clean tree and fails on a seeded violation.
+
 ## 0.1.0 — 2026-12-11
 
 First public release.

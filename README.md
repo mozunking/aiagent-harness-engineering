@@ -1,58 +1,54 @@
+<p align="center">
+  <img src="assets/architecture.svg" alt="Five layers separated by write permission: the agent appends dated cases; humans promote facts, procedures and rules" width="920">
+</p>
+
 # Agent Harness Playbook
 
-**A discipline-first playbook for making an AI agent get better at its job across sessions — without fine-tuning, without a vector database, and without letting it grade its own homework.**
+[![CI](https://github.com/mozunking/aiagent-harness-engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/mozunking/aiagent-harness-engineering/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC_BY_4.0-blue.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Shell](https://img.shields.io/badge/shell-bash-4EAA25.svg)](scripts/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Most "agent memory" projects answer *where do I store things*. This one answers *what is allowed to move where, and what evidence is required at each step.*
+**English** | [简体中文](README.zh-CN.md)
 
-> **Part of the harness-engineering family.** `Agent = Model + Harness`. This repository covers one slice of the harness: the memory-and-governance layer. It complements — and does not replace — the broader reading in [`walkinglabs/learn-harness-engineering`](https://github.com/walkinglabs/learn-harness-engineering) and [`deusyu/harness-engineering`](https://github.com/deusyu/harness-engineering). Start with those; they are broader and better sourced than this.
->
-> **What came from where:** see [`ATTRIBUTION.md`](ATTRIBUTION.md). It lists every borrowed concept with its source and license, and states plainly which five things are original. Read it before deciding this is worth your time.
+**A discipline-first playbook for making an AI agent better at its job across sessions — no fine-tuning, no vector database, no self-graded homework.**
 
----
+Most agent-memory projects answer *where do I store things*. This one answers *what is allowed to move where, and what evidence is required at each step*.
 
-## The problem nobody solves
+> Part of the harness-engineering family: `Agent = Model + Harness`. This repo covers the memory-and-governance slice. See [`ATTRIBUTION.md`](ATTRIBUTION.md) for what is borrowed and what is original.
 
-Your agent is brilliant on Monday and a stranger on Tuesday. You paste the same conventions again. You explain the same three constraints. It repeats the same mistake you corrected two weeks ago.
+## Why this exists
 
-The standard fixes fail in specific, predictable ways:
+Your agent is brilliant on Monday and a stranger on Tuesday. You re-explain the same conventions, it repeats the same mistake.
 
-- **Bigger context does not fix it.** LongMemEval (arXiv:2410.10813) shows a ~30% accuracy drop on long histories with long context alone. Retrieval beats stuffing.
-- **Auto-summarization makes it worse.** Recursive summarization compounds loss — technical detail and *the failed approaches* evaporate first, which is exactly the knowledge that prevents repeats.
-- **Agents that grade themselves lie.** Give a checker write access to its own evidence file and you get green checkmarks with no meaning. We have production scars from this (see [`docs/03-failure-atlas.md`](docs/03-failure-atlas.md)).
-- **Rules grow without bound.** The common advice is "keep AGENTS.md short." Nobody enforces it. Files reach 2,000 lines, load cost balloons, and the model starts ignoring the middle.
+- **Bigger context doesn't fix it.** Retrieval beats stuffing (LongMemEval, arXiv:2410.10813).
+- **Auto-summarization makes it worse.** Recursive summaries drop the failed approaches first — the exact knowledge that prevents repeats.
+- **Agents that grade themselves lie.** Give a checker write access to its own evidence file and you get meaningless green checks (two production cases in [`docs/03-failure-atlas.md`](docs/03-failure-atlas.md)).
+- **Rules grow without bound.** "Keep AGENTS.md short" is advice; nothing enforces it.
 
-This playbook is the enforcement layer. It is opinionated, it has hard numbers, and every rule carries a case where it was violated.
+This playbook is the enforcement layer: opinionated rules, hard numbers, and a dated case behind every rule.
 
----
+## The model: five layers, one write boundary
 
-## The core idea: three layers, defined by write permission
+Defined by **who may write** and **how a fact is allowed to move**, not by content type.
 
-Most systems define layers by *content type*. That is why they drift. Define them by **who may write, and how a fact is allowed to move between them** instead.
-
-```mermaid
-flowchart LR
-    S["Session<br/>ephemeral"] -->|"on task completion<br/>append only"| E["Experience<br/>dated, case-based"]
-    E -->|"needs human sign-off<br/>2+ occurrences"| K["Knowledge<br/>stable facts"]
-    E -->|"needs human sign-off<br/>reproducible steps"| P["Procedure<br/>executable"]
-    K -->|"read at task start"| S
-    P -->|"read at task start"| S
-    D["Discipline<br/>hard budget: 145 lines"] -.->|"constrains all writes"| S
-```
-
-| Layer | Answers | Write rule | Growth policy |
+| Layer | Answers | Who writes | Growth policy |
 |---|---|---|---|
-| **Session** | What am I doing right now | Agent, freely | Discarded |
-| **Experience** | What happened, and what broke | Agent, append-only, must be dated | Unbounded, but must be cited to be promoted |
-| **Knowledge** | What is true (a value, a path, a version) | **Human only** | Superseded, never silently overwritten |
+| **Session** | What am I doing now | Agent, freely | Discarded |
+| **Experience** | What happened, what broke, what it cost | Agent, append-only, dated | Unbounded; must be cited to promote |
+| **Knowledge** | What is true (value, path, version) | **Human only** | Superseded, never overwritten |
 | **Procedure** | How to do it again | **Human only**, after it ran twice | Idempotent, replayable |
-| **Discipline** | What is never allowed | **Human only** | Hard line budget, enforced by CI |
+| **Discipline** | What is never allowed | **Human only** | Hard 145-line budget, enforced by CI |
 
-Two rules make this work, and they are the whole point:
+Two rules carry the design:
 
-1. **An agent may write Experience. It may not write Knowledge or Procedure.** Promotion requires a human. This single constraint kills most hallucinated-memory failure modes.
-2. **Discipline has a line budget.** When it overflows you merge or split — you never just append. We run 145 lines and a CI check fails the build above it.
+1. **The agent may write Experience. It may not write Knowledge, Procedure or Discipline.** Promotion needs a human — this one constraint kills most hallucinated-memory failure modes.
+2. **Discipline has a line budget.** On overflow: split → merge → retire-disproven → delete (last resort). CI fails the build above the budget.
 
----
+<p align="center">
+  <img src="assets/promotion-flow.svg" alt="Promotion flow: capture, triage, promote, enforce, retire" width="920">
+</p>
 
 ## Quickstart (15 minutes)
 
@@ -62,43 +58,37 @@ cd aiagent-harness-engineering
 ./scripts/init.sh ~/my-agent-workspace
 ```
 
-That creates a working five-layer skeleton. Then:
+Then run the checks:
 
 ```bash
-./scripts/lint-discipline.sh ~/my-agent-workspace   # line budget + forbidden patterns
-./scripts/check-promotion.sh ~/my-agent-workspace   # untriaged cases, facts with no expiry
-./scripts/check-staleness.sh ~/my-agent-workspace   # the lastReviewed field, enforced
+./scripts/lint-discipline.sh  ~/my-agent-workspace   # line budget, structure, forbidden patterns
+./scripts/check-promotion.sh  ~/my-agent-workspace   # untriaged cases, facts with no expiry
+./scripts/check-staleness.sh  ~/my-agent-workspace   # lastReviewed dates, enforced
+./scripts/trace-ledger.sh stress /tmp/ledger.md 20  # lock self-test
 ```
 
-None of them needs an API key. None calls a model. They are plain shell, because a governance check that requires an LLM to run is a check that will stop being run.
+No API key. No model call. Plain shell — a governance check that needs an LLM will stop being run.
 
 ### What each script defends
 
 | Script | Prevents |
 |---|---|
-| `init.sh` | Blank-page paralysis; also refuses to overwrite a non-empty target |
-| `lint-discipline.sh` | Rules growing without bound; secrets and home paths in a public repo |
-| `check-promotion.sh` | Cases that are never triaged; facts that can never expire |
-| `check-staleness.sh` | A `lastReviewed` field that no one reads |
+| `init.sh` | Blank-page paralysis; refuses to overwrite a non-empty target |
+| `lint-discipline.sh` | Rules growing unbounded; secrets and home paths in a public repo |
+| `check-promotion.sh` | Cases never triaged; facts that can never expire |
+| `check-staleness.sh` | A `lastReviewed` field nobody reads |
 | `trace-ledger.sh` | Duplicate task IDs from a read-modify-write race |
 
-Each one has been tested in **both directions** — passing on a clean tree, failing on a seeded violation. A check that has never been seen to fail is not a check.
+Every check is tested in **both directions** — green on a clean tree, red on a seeded violation — by [`tests/smoke.sh`](tests/smoke.sh) in CI. A check that has never been seen to fail is not a check.
 
----
+## What makes this different
 
-## What actually makes this different
+1. **Hard budget with a mandated resolution order:** split → merge → retire-disproven → delete.
+2. **Checks may not cite their own output.** If the evidence a test reads was produced by the action being tested, it is void.
+3. **Every conclusion carries a trace number.** Task IDs are allocated under a file lock and audited against an independently produced list.
+4. **Decay is the default.** A field nobody reads is decoration; a rule nobody checks is a preference. Every mechanism has a script that fails when it stops being honored — including the checks themselves ([entropy and GC](docs/06-entropy-and-gc.md)).
 
-Read the [comparison table](docs/02-why-not-just-memory.md) for the long version. The four claims worth checking:
-
-**1. Hard budget with a mandated order of resolution.** Overflow is resolved by *split → merge → delete-disproven*, in that order. Deleting to hit the number is explicitly the last resort, because a file that fits but dropped its evidence is worse than one that doesn't fit.
-
-**2. Checks may not cite their own output.** Any check whose input is a byproduct of the thing being checked is invalid. Concretely: if a "was this file backed up?" test reads a manifest that the backup step itself wrote, it will report 100% pass forever. We shipped that bug twice ([case 01](docs/03-failure-atlas.md)).
-
-**3. Every conclusion carries a trace number.** Task IDs are allocated inside a file lock, never by counting entries, because counting races. The trace log is append-only and audited against an independently produced list — copying the claimed list is treated as *no evidence at all*.
-
-**4. Decay is treated as the default, not the exception.** A field nobody reads is decoration. A rule nobody checks is a preference. Every mechanism here has a script that fails when it stops being honored, including the staleness of the mechanisms themselves — see [entropy and garbage collection](docs/06-entropy-and-gc.md).
-
-None of those four are memory features. They are governance features, and they are what actually stop the decay.
+These are governance features, not memory features. Details and comparisons: [`docs/02-why-not-just-memory.md`](docs/02-why-not-just-memory.md).
 
 ## Read in this order
 
@@ -107,34 +97,30 @@ None of those four are memory features. They are governance features, and they a
 | 01 | [Landscape](docs/01-landscape.md) | You want to know what already exists before building |
 | 02 | [Why not just a memory tool](docs/02-why-not-just-memory.md) | You are choosing between this and mem0/Zep |
 | 03 | [Failure atlas](docs/03-failure-atlas.md) | You want the evidence behind each rule |
-| 04 | [Promotion workflow](docs/04-promotion-workflow.md) | You are actually going to run this daily |
+| 04 | [Promotion workflow](docs/04-promotion-workflow.md) | You are going to run this daily |
 | 05 | [Sanitization](docs/05-sanitization.md) | You are publishing your own version |
 | 06 | [Entropy and GC](docs/06-entropy-and-gc.md) | Your library has been running for months |
-| — | [Worked example](examples/worked-example.md) | You learn better from a concrete before/after |
-
----
+| — | [Worked example](examples/worked-example.md) | You learn from a concrete before/after |
 
 ## Who this is for
 
 - You drive an agent daily on real work and are tired of re-teaching it.
-- You have a `CLAUDE.md` / `AGENTS.md` that has quietly become 800 lines.
-- You tried an auto-memory tool and found it confidently recalling things that were never true.
-- You need an audit trail, because someone will eventually ask *why did it do that*.
+- Your `CLAUDE.md` / `AGENTS.md` has quietly become 800 lines.
+- You tried an auto-memory tool and it confidently recalled things that were never true.
+- You need an audit trail, because someone will ask *why did it do that*.
 
-It is **not** for you if you want a drop-in vector store. Use [mem0](https://github.com/mem0ai/mem0) or [Zep](https://github.com/getzep/graphiti) for that. This is the layer above: what your agent is permitted to believe.
+**Not** for a drop-in vector store — use [mem0](https://github.com/mem0ai/mem0) or [Zep](https://github.com/getzep/graphiti) for retrieval. This is the layer above: what your agent is permitted to believe.
 
----
+## Provenance and license
 
-## Provenance
+Extracted from a working system that has run daily on a single machine since 2025 — 50 experience files, 1,399 knowledge documents, 162 procedures, 11 expert packs, and a 145-line discipline file CI refuses to let grow.
 
-Extracted from a working system that has run daily on a single machine since 2025, currently at 50 experience files, 1399 knowledge documents, 162 procedures, and 11 expert packs — with a 145-line discipline file that CI refuses to let grow.
+Cases are real; names, organizations, paths and business specifics are removed. See [`docs/05-sanitization.md`](docs/05-sanitization.md).
 
-The cases in the failure atlas are real. Names, organizations, paths and business specifics are removed; the mechanism is intact. See [`docs/05-sanitization.md`](docs/05-sanitization.md) for exactly what was removed and why.
-
-## License
-
-MIT for code and templates. Documentation is CC BY 4.0.
+- **Code and templates:** MIT (see [`LICENSE`](LICENSE)).
+- **Documentation:** CC BY 4.0.
+- **Borrowed ideas:** [`ATTRIBUTION.md`](ATTRIBUTION.md) lists every source and license.
 
 ## Contributing
 
-The most useful thing you can send is a **failure case**: a rule you added because something went wrong, with the evidence that proved it. See [CONTRIBUTING.md](CONTRIBUTING.md). We are not collecting more rules — the discipline layer is deliberately hard to grow.
+The most useful contribution is a **failure case**: a rule you added because something went wrong, with the evidence and cost. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. We are not collecting more rules — the discipline layer is deliberately hard to grow.

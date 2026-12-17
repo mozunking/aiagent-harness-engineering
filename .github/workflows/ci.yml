@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bash syntax check
+        run: |
+          for f in scripts/*.sh tests/*.sh; do
+            bash -n "$f"
+          done
+
+      - name: Smoke tests (clean pass + seeded failures)
+        run: bash tests/smoke.sh

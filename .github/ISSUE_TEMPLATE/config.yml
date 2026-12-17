@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/mozunking/aiagent-harness-engineering/blob/main/CONTRIBUTING.md
+    about: Read what gets merged before opening an issue.
+  - name: Why not just a memory tool
+    url: https://github.com/mozunking/aiagent-harness-engineering/blob/main/docs/02-why-not-just-memory.md
+    about: Check the comparison before proposing retrieval features.

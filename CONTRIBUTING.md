@@ -34,8 +34,13 @@ Open an issue immediately, or email if the repository owner has one listed. It w
 ## Running the checks before you submit
 
 ```bash
-./scripts/*.sh --help        # each script documents itself
-./scripts/lint-discipline.sh ./templates >/dev/null   # any clean tree
+bash tests/smoke.sh          # clean pass + seeded failures for every script
 ```
 
-There is no test suite beyond the scripts themselves. If you add a script, it must be able to **fail** — demonstrate it failing on a seeded violation and passing on a clean tree, both in the PR description. A check that has never been seen to fail is not a check.
+The smoke suite is the same command CI runs. If you add a script, add one clean assertion and one seeded-failure assertion for it to `tests/smoke.sh` — a check that has never been seen to fail is not a check.
+
+To try the playbook end to end:
+
+```bash
+./scripts/init.sh /tmp/ws && ./scripts/lint-discipline.sh /tmp/ws
+```

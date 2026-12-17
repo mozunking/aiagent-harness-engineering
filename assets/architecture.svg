@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+  <title id="t">Five layers, one write boundary</title>
+  <desc id="d">The agent writes only dated experience cases. Humans promote them into knowledge, procedures and rules. Discipline has a 145-line budget enforced by CI.</desc>
+  <defs>
+    <style>
+      text { font-family: 'DejaVu Sans', 'Noto Sans CJK SC', 'Segoe UI', sans-serif; }
+      .h1 { font-size: 32px; font-weight: 700; fill: #0F172A; }
+      .sub { font-size: 16px; fill: #475569; }
+      .panel { fill: #F8FAFC; stroke: #E2E8F0; stroke-width: 1.5; }
+      .cap { font-size: 12px; font-weight: 700; letter-spacing: 2px; fill: #64748B; }
+      .card-t { font-size: 22px; font-weight: 700; }
+      .card-d { font-size: 13px; fill: #334155; }
+      .tag { font-size: 11.5px; font-weight: 600; }
+      .foot { font-size: 12.5px; fill: #64748B; }
+      .lbl { font-size: 11px; font-weight: 600; fill: #64748B; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/>
+    </marker>
+    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#FFFFFF"/>
+  <text x="60" y="58" class="h1">Five layers, one write boundary</text>
+  <text x="60" y="90" class="sub">Agent may append cases. Only a human promotes facts, procedures and rules.</text>
+
+  <!-- left panel: agent writes -->
+  <rect x="60" y="140" width="340" height="540" rx="20" class="panel"/>
+  <text x="84" y="178" class="cap">AGENT WRITES</text>
+
+  <!-- session -->
+  <rect x="84" y="200" width="292" height="128" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="104" y="240" class="card-t" fill="#1E40AF">Session</text>
+  <text x="104" y="266" class="card-d" fill="#1E3A8A">Working context for the current task.</text>
+  <rect x="104" y="282" width="180" height="26" rx="13" fill="#DBEAFE"/>
+  <text x="194" y="300" class="tag" fill="#1D4ED8" text-anchor="middle">agent · ephemeral</text>
+
+  <path d="M 230 328 V 378" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="244" y="350" class="lbl">task ends</text>
+  <text x="244" y="366" class="lbl">→ append case</text>
+
+  <!-- experience -->
+  <rect x="84" y="388" width="292" height="156" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="104" y="428" class="card-t" fill="#C2410C">Experience</text>
+  <text x="104" y="454" class="card-d">Dated cases: what happened,</text>
+  <text x="104" y="472" class="card-d">what broke, what it cost.</text>
+  <rect x="104" y="492" width="232" height="26" rx="13" fill="#FFEDD5"/>
+  <text x="220" y="510" class="tag" fill="#C2410C" text-anchor="middle">agent · append-only · dated</text>
+
+  <text x="84" y="600" class="foot">Agent may write: </text>
+  <text x="84" y="618" class="foot" font-weight="700" fill="#C2410C">experience/ only</text>
+  <text x="84" y="640" class="foot">Everything else is read-only to the agent.</text>
+
+  <!-- gate -->
+  <rect x="430" y="330" width="170" height="150" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="515" y="376" class="card-t" font-size="16" text-anchor="middle" fill="#334155">Human review</text>
+  <text x="515" y="402" class="card-d" text-anchor="middle">2+ dated cases</text>
+  <text x="515" y="422" class="card-d" text-anchor="middle">scope + expiry</text>
+  <text x="515" y="442" class="card-d" text-anchor="middle">recorded decision</text>
+
+  <!-- arrows from experience to gate -->
+  <path d="M 376 452 H 430" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="403" y="442" class="lbl" text-anchor="middle">triage</text>
+
+  <!-- right panel -->
+  <rect x="690" y="140" width="450" height="540" rx="20" class="panel"/>
+  <text x="714" y="178" class="cap">HUMAN-ONLY WRITES</text>
+
+  <!-- knowledge -->
+  <rect x="714" y="200" width="402" height="128" rx="14" fill="#ECFDF5" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="734" y="240" class="card-t" fill="#047857">Knowledge</text>
+  <text x="734" y="266" class="card-d">Stable facts — scope, evidence, expiry trigger.</text>
+  <rect x="734" y="282" width="286" height="26" rx="13" fill="#D1FAE5"/>
+  <text x="877" y="300" class="tag" fill="#047857" text-anchor="middle">human only · superseded, never overwritten</text>
+
+  <!-- procedure -->
+  <rect x="714" y="352" width="402" height="128" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="734" y="392" class="card-t" fill="#6D28D9">Procedure</text>
+  <text x="734" y="418" class="card-d">Repeatable steps that ran twice and replay cleanly.</text>
+  <rect x="734" y="434" width="220" height="26" rx="13" fill="#EDE9FE"/>
+  <text x="844" y="452" class="tag" fill="#6D28D9" text-anchor="middle">human only · idempotent</text>
+
+  <!-- discipline -->
+  <rect x="714" y="504" width="402" height="128" rx="14" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="734" y="544" class="card-t" fill="#B91C1C">Discipline</text>
+  <text x="734" y="570" class="card-d">Hard rules. 145-line budget, enforced by CI.</text>
+  <rect x="734" y="586" width="250" height="26" rx="13" fill="#FEE2E2"/>
+  <text x="859" y="604" class="tag" fill="#B91C1C" text-anchor="middle">human only · budgeted</text>
+
+  <!-- gate to right layers -->
+  <path d="M 600 360 C 640 310, 665 278, 714 266" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="636" y="318" class="lbl">promote</text>
+  <path d="M 600 420 H 714" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="657" y="410" class="lbl" text-anchor="middle">promote</text>
+  <path d="M 515 480 V 568 H 714" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="612" y="558" class="lbl" text-anchor="middle">promote to rule</text>
+
+  <!-- footer -->
+  <line x1="60" y1="704" x2="1140" y2="704" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="732" class="foot">Read at every task start: DISCIPLINE.md · knowledge/ · procedure/</text>
+  <text x="1140" y="732" class="foot" text-anchor="end">Agent writes only experience/</text>
+</svg>
